@@ -9,6 +9,12 @@ import {
   type ErrorComponentProps,
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
+import { useRouterState } from "@tanstack/react-router";
+import { motion } from "framer-motion";
+import { Toaster } from "@/components/ui/sonner";
+import { Navbar } from "@/components/site/Navbar";
+import { Footer } from "@/components/site/Footer";
+import { Preloader, ScrollProgress, SmoothScroll } from "@/components/site/Chrome";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -81,21 +87,23 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "Sparx Apparels — Crafting Apparel. Creating Possibilities." },
+      { name: "description", content: "Sparx Apparels is an apparel manufacturing partner: design, sourcing, production, quality and delivery." },
+      { property: "og:title", content: "Sparx Apparels" },
+      { property: "og:description", content: "Apparel manufacturing driven by craftsmanship, powered by innovation." },
       { property: "og:type", content: "website" },
+      { property: "og:site_name", content: "Sparx Apparels" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
+      { rel: "preconnect", href: "https://fonts.googleapis.com" },
+      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -124,7 +132,25 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <SiteFrame />
+      <Toaster />
     </QueryClientProvider>
+  );
+}
+
+function SiteFrame() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const bare = path.startsWith("/admin");
+  return (
+    <>
+      <ScrollProgress />
+      <SmoothScroll />
+      <Preloader />
+      {!bare && <Navbar />}
+      <motion.main key={path} id="main" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}>
+        <Outlet />
+      </motion.main>
+      {!bare && <Footer />}
+    </>
   );
 }

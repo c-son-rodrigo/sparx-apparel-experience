@@ -18,7 +18,7 @@ function Page() {
       : mode === "up" ? await supabase.auth.signUp({ email, password: pw, options: { emailRedirectTo: window.location.origin + "/portal" } })
       : await supabase.auth.resetPasswordForEmail(email, { redirectTo: window.location.origin + "/reset-password" });
     setBusy(false);
-    if (r.error) return toast.error(r.error.message);
+    if (r.error) { toast.error(r.error.message); return; }
     if (mode === "in") void nav({ to: "/portal" });
     else toast.success(mode === "up" ? "Check your email to confirm your account." : "Password reset email sent.");
   };

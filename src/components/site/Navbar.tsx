@@ -66,7 +66,7 @@ export function Navbar() {
                 <div className={cn("grid gap-2", menu === "capabilities" ? "grid-cols-4" : "grid-cols-4")}>
                   {(menu === "capabilities" ? capabilities.map((c) => ({ label: c.title, desc: c.desc, img: c.img })) : productMenu).map((m, i) => (
                     <motion.div key={m.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.035, duration: 0.4, ease }}>
-                      <Link to={menu === "capabilities" ? "/capabilities" : "/products"} search={menu === "products" ? { category: m.label } : undefined} className="flex gap-3 rounded-2xl p-2 transition-colors hover:bg-background/70">
+                      <Link to={menu === "capabilities" ? "/capabilities" : "/products"} search={menu === "products" ? { category: m.label } : {}} className="flex gap-3 rounded-2xl p-2 transition-colors hover:bg-background/70">
                         <img src={img(m.img, 160)} alt="" className="h-14 w-14 shrink-0 rounded-xl object-cover" loading="lazy" />
                         <span className="min-w-0"><span className="block text-sm font-semibold">{m.label}</span><span className="block text-xs leading-snug text-muted-foreground">{m.desc}</span></span>
                       </Link>
@@ -122,7 +122,7 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
               {"menu" in item && open === item.menu && (
                 <motion.ul initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden pb-3">
                   {(subs[item.menu] ?? []).map((s) => (
-                    <li key={s}><Link to={item.to} search={item.menu === "products" ? { category: s } : undefined} onClick={onClose} className="block py-1.5 text-muted-foreground">{s}</Link></li>
+                    <li key={s}><Link to={item.to} search={item.menu === "products" ? { category: s } : {}} onClick={onClose} className="block py-1.5 text-muted-foreground">{s}</Link></li>
                   ))}
                 </motion.ul>
               )}

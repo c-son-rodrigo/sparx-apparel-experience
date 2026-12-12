@@ -38,7 +38,8 @@ export function QuoteForm({ defaultCategory = "" }: { defaultCategory?: string }
     const parsed = quoteSchema.parse(data);
     let attachment_path: string | null = null;
     if (file) {
-      const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name.replace(/[^\w.-]/g, "_")}`;
+      const { data: { session } } = await supabase.auth.getSession();
+      const path = `${session?.user.id ?? "guest"}/${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name.replace(/[^\w.-]/g, "_")}`;
       const up = await supabase.storage.from("quote-files").upload(path, file);
       if (up.error) { setBusy(false); setFailure("We couldn't upload your file. Please try again or submit without it."); return; }
       attachment_path = path;

@@ -8,6 +8,13 @@
       "when": 1796712955110,
       "tag": "0000_sparx_core",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797083253778,
+      "tag": "0001_tighten_public_submissions",
+      "breakpoints": true
     }
   ]
 }

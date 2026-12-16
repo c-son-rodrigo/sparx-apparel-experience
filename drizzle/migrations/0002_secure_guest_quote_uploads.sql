@@ -1,0 +1,1 @@
+DROP POLICY IF EXISTS "guest upload quote files" ON storage.objects;

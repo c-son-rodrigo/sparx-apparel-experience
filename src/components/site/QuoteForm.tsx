@@ -1,8 +1,10 @@
+import { useServerFn } from "@tanstack/react-start";
 import { AnimatePresence, motion } from "framer-motion";
 import { Check, Upload } from "lucide-react";
 import { useState } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { quoteSchema, type QuoteInput } from "@/lib/forms";
+import { uploadGuestQuoteFile } from "@/lib/quote-files.functions";
 import { productCategories } from "@/lib/site";
 import { Field, TextArea, TextInput, inputClass } from "./fields";
 import { Arrow, pillClass } from "./PillButton";
@@ -14,6 +16,7 @@ const steps = ["Your details", "Your project", "Specifics"];
 const stepFields: (keyof QuoteInput)[][] = [["full_name", "company", "email", "phone", "country"], ["product_category", "quantity", "services"], ["description", "delivery_date"]];
 
 export function QuoteForm({ defaultCategory = "" }: { defaultCategory?: string }) {
+  const uploadGuestFile = useServerFn(uploadGuestQuoteFile);
   const [step, setStep] = useState(0);
   const [data, setData] = useState<QuoteInput>({ full_name: "", company: "", email: "", phone: "", country: "", product_category: defaultCategory, quantity: "", services: [], description: "", delivery_date: "" });
   const [file, setFile] = useState<File | null>(null);
@@ -39,10 +42,23 @@ export function QuoteForm({ defaultCategory = "" }: { defaultCategory?: string }
     let attachment_path: string | null = null;
     if (file) {
       const { data: { session } } = await supabase.auth.getSession();
-      const path = `${session?.user.id ?? "guest"}/${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name.replace(/[^\w.-]/g, "_")}`;
-      const up = await supabase.storage.from("quote-files").upload(path, file);
-      if (up.error) { setBusy(false); setFailure("We couldn't upload your file. Please try again or submit without it."); return; }
-      attachment_path = path;
+      if (session?.user.id) {
+        const path = `${session.user.id}/${Date.now()}-${Math.random().toString(36).slice(2)}-${file.name.replace(/[^\w.-]/g, "_")}`;
+        const up = await supabase.storage.from("quote-files").upload(path, file);
+        if (up.error) { setBusy(false); setFailure("We couldn't upload your file. Please try again or submit without it."); return; }
+        attachment_path = path;
+      } else {
+        try {
+          const body = new FormData();
+          body.set("file", file);
+          const uploaded = await uploadGuestFile({ data: body });
+          attachment_path = uploaded.path;
+        } catch {
+          setBusy(false);
+          setFailure("We couldn't upload your file. Please try again or submit without it.");
+          return;
+        }
+      }
     }
     const { error } = await supabase.from("quote_requests").insert({
       ...parsed, company: parsed.company || null, phone: parsed.phone || null, country: parsed.country || null,

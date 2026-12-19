@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion, useScroll, useTransform, type MotionStyle } from "framer-motion";
 import { ChevronLeft, ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { PillLink } from "@/components/site/PillButton";
@@ -43,7 +43,7 @@ function Hero() {
   const y = useTransform(scrollYProgress, [0, 1], ["0%", reduce ? "0%" : "18%"]);
   const s = slides[i] ?? slides[0]!;
   return (
-    <section ref={ref} className="relative h-[100svh] min-h-[640px] overflow-hidden bg-navy text-navy-foreground" aria-roledescription="carousel" aria-label="Featured imagery">
+    <section ref={ref} className="relative min-h-[880px] sm:min-h-[780px] lg:h-[100svh] lg:min-h-[760px] overflow-hidden bg-navy text-navy-foreground" aria-roledescription="carousel" aria-label="Featured imagery">
       <motion.div className="absolute inset-0" style={{ y }}>
         <AnimatePresence initial={false}>
           <motion.img key={s.id} src={img(s.id, 2200)} srcSet={srcSet(s.id)} sizes="100vw" alt={s.caption} fetchPriority={i === 0 ? "high" : "auto"}
@@ -52,11 +52,11 @@ function Hero() {
         </AnimatePresence>
       </motion.div>
       <div className="absolute inset-0 bg-linear-to-b from-navy/55 via-navy/25 to-navy/80" />
-      <div className="container-site relative flex h-full flex-col justify-end pb-36 md:pb-40">
+      <div className="container-site relative flex min-h-[880px] flex-col justify-end pb-64 pt-32 sm:min-h-[780px] sm:pb-52 lg:h-full lg:min-h-0 lg:pb-48">
         <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.2, duration: 0.8, ease }} className="mb-6 inline-flex w-fit items-center gap-2 rounded-full glass-dark px-4 py-1.5 text-xs font-medium uppercase tracking-[0.2em]">
           <span className="h-1.5 w-1.5 rounded-full bg-primary" />Sparx Apparels
         </motion.p>
-        <SplitHeading as="h1" delay={1.2} text="Crafting Apparel. Creating Possibilities." className="max-w-5xl text-5xl font-bold sm:text-6xl lg:text-[5.75rem]" />
+        <SplitHeading as="h1" delay={1.2} text="Crafting Apparel. Creating Possibilities." className="max-w-5xl text-[clamp(2.25rem,9vw,3rem)] font-bold sm:text-6xl lg:text-[5.75rem]" />
         <motion.p initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.7, duration: 0.8, ease }} className="mt-6 max-w-xl text-lg text-navy-foreground/85">
           Driven by craftsmanship, powered by innovation. Discover how Sparx Apparels transforms ideas into exceptional apparel.
         </motion.p>
@@ -140,7 +140,7 @@ function Capabilities() {
                 <div className="absolute inset-0 bg-linear-to-t from-navy/70 via-navy/5 to-transparent" />
                 <div className="glass-dark absolute inset-x-3 bottom-3 rounded-[18px] p-4">
                   <h3 className="text-lg font-semibold tracking-tight">{c.title}</h3>
-                  <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
+                  <div className="grid grid-rows-[1fr] transition-[grid-template-rows] duration-500 [@media(hover:hover)]:grid-rows-[0fr] group-hover:grid-rows-[1fr] group-focus-visible:grid-rows-[1fr]">
                     <div className="overflow-hidden"><p className="pt-1 text-sm text-navy-foreground/80">{c.desc}</p><p className="pt-2 text-sm font-semibold text-navy-foreground">Learn More →</p></div>
                   </div>
                 </div>
@@ -202,7 +202,7 @@ function Process() {
           <h2 className="max-w-3xl text-4xl font-bold md:text-6xl">From first idea to final delivery.</h2>
           <div className="relative mt-12 hidden h-px bg-navy-foreground/15 lg:block"><motion.div className="absolute inset-0 origin-left bg-primary" style={{ scaleX: line }} /></div>
         </div>
-        <motion.div style={{ x: reduce ? 0 : x }} className="mt-10 flex flex-col gap-5 px-5 md:px-10 lg:w-max lg:flex-row lg:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))]">
+        <motion.div style={{ "--process-x": reduce ? "0%" : x } as MotionStyle} className="process-track mt-10 flex flex-col gap-5 px-5 md:px-10 lg:w-max lg:flex-row lg:pl-[max(2.5rem,calc((100vw-1440px)/2+2.5rem))]">
           {processSteps.map((s) => (
             <article key={s.n} className="relative overflow-hidden rounded-[var(--radius-card)] lg:w-[440px]">
               <img src={img(s.img, 900)} alt="" loading="lazy" className="h-72 w-full object-cover lg:h-[22rem]" />
@@ -240,7 +240,7 @@ function Products() {
           <Reveal key={p.name} delay={(i % 3) * 0.08}>
             <div className="group relative overflow-hidden rounded-[var(--radius-card)] bg-muted transition-transform duration-500 hover:-translate-y-1.5">
               <img src={img(p.id, 1000)} alt={p.name} loading="lazy" className="aspect-[4/5] w-full object-cover transition-transform duration-[1400ms] ease-[var(--ease-brand)] group-hover:scale-105" />
-              <div className="glass-light absolute inset-x-3 bottom-3 translate-y-0 rounded-[18px] p-5 transition-transform duration-500 md:translate-y-[calc(100%-4.5rem)] md:group-hover:translate-y-0 md:group-focus-within:translate-y-0">
+              <div className="glass-light absolute inset-x-3 bottom-3 translate-y-0 rounded-[18px] p-5 transition-transform duration-500 [@media(hover:hover)]:translate-y-[calc(100%-4.5rem)] group-hover:translate-y-0 group-focus-within:translate-y-0">
                 <h3 className="text-xl font-semibold">{p.name}</h3>
                 <p className="mt-1 text-sm text-muted-foreground">{p.desc}</p>
                 <Link to="/products" search={{ category: p.name }} className="mt-4 inline-flex rounded-full bg-navy px-4 py-2 text-xs font-semibold text-navy-foreground">View Details</Link>

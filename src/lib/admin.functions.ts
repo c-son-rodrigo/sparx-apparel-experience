@@ -54,16 +54,16 @@ export const getAdminDashboard = createServerFn({ method: "GET" })
       .find((result) => result.error);
     if (failure?.error) throw new Error("The dashboard data could not be loaded");
     return {
-      quotes: quotes.data,
-      messages: messages.data,
-      products: products.data,
-      orders: orders.data,
-      invoices: invoices.data,
-      payments: payments.data,
-      profiles: profiles.data,
-      roles: roles.data,
-      content: content.data,
-      subscribers: subscribers.data,
+      quotes: quotes.data ?? [],
+      messages: messages.data ?? [],
+      products: products.data ?? [],
+      orders: orders.data ?? [],
+      invoices: invoices.data ?? [],
+      payments: payments.data ?? [],
+      profiles: profiles.data ?? [],
+      roles: roles.data ?? [],
+      content: content.data ?? [],
+      subscribers: subscribers.data ?? [],
     };
   });
 

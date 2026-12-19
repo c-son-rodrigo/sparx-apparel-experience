@@ -40,11 +40,11 @@ function Page() {
               </li>
             ))}
           </ol>
-          <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-muted lg:col-span-7" role="tabpanel">
+          <div className="relative min-h-[420px] sm:aspect-[4/3] overflow-hidden rounded-[var(--radius-panel)] bg-muted lg:col-span-7" role="tabpanel">
             <AnimatePresence mode="popLayout">
               <motion.img key={s.id} src={img(s.id, 1600)} alt={s.t} className="absolute inset-0 h-full w-full object-cover" initial={{ opacity: 0, scale: 1.06 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.8, ease }} />
             </AnimatePresence>
-            <motion.div key={s.t} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }} className="glass-dark absolute inset-x-4 bottom-4 rounded-[var(--radius-card)] p-6 md:max-w-md">
+            <motion.div key={s.t} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5, ease }} className="glass-dark absolute inset-x-4 bottom-4 rounded-[var(--radius-card)] p-4 sm:p-6 md:max-w-md">
               <h3 className="text-2xl font-semibold">{s.t}</h3><p className="mt-2 text-navy-foreground/85">{s.d}</p>
             </motion.div>
           </div>

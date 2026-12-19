@@ -137,3 +137,6 @@
 @keyframes kenburns { from { transform: scale(1.02); } to { transform: scale(1.14); } }
 @keyframes cue { 0% { transform: translateY(0); opacity: 0 } 40% { opacity: 1 } 100% { transform: translateY(14px); opacity: 0 } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: 0.001ms !important; transition-duration: 0.001ms !important; } }
+
+@media (min-width: 1024px) { .process-track { transform: translateX(var(--process-x, 0%)); } }
+@media (max-width: 639px) { h1, h2, h3 { overflow-wrap: anywhere; } }

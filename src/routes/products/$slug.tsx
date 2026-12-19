@@ -22,7 +22,7 @@ function Page() {
     <section className="container-site grid gap-10 pb-16 pt-28 md:pt-32 lg:grid-cols-2">
       <div>
         <img src={`${p.images[i] ?? ""}?auto=format&fit=crop&w=1400&q=80`} alt={p.name} className="aspect-[4/5] w-full rounded-[var(--radius-panel)] object-cover" />
-        <div className="mt-3 flex gap-3">{p.images.map((src, k) => <button key={src} onClick={() => setI(k)} aria-label={`Image ${k + 1}`} className={`overflow-hidden rounded-2xl border-2 ${k === i ? "border-primary" : "border-transparent"}`}><img src={`${src}?auto=format&fit=crop&w=200&q=70`} alt="" className="h-20 w-20 object-cover" /></button>)}</div>
+        <div className="mt-3 flex gap-3 overflow-x-auto pb-2">{p.images.map((src, k) => <button key={src} onClick={() => setI(k)} aria-label={`Image ${k + 1}`} className={`shrink-0 overflow-hidden rounded-2xl border-2 ${k === i ? "border-primary" : "border-transparent"}`}><img src={`${src}?auto=format&fit=crop&w=200&q=70`} alt="" className="h-20 w-20 object-cover" /></button>)}</div>
       </div>
       <div>
         <p className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">{p.category}</p>

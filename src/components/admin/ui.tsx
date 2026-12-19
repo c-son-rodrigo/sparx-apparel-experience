@@ -1,6 +1,5 @@
 import type { ReactNode } from "react";
-import { X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 
 export const adminCard = "rounded-[var(--radius-card)] border border-border bg-background shadow-[var(--shadow-soft)]";
@@ -22,21 +21,19 @@ export function EmptyState({ title, text }: { title: string; text: string }) {
 
 export function AdminModal({ title, description, open, onClose, children, wide = false }: {
   title: string;
-  description?: string;
+  description?: string | undefined;
   open: boolean;
   onClose: () => void;
   children: ReactNode;
   wide?: boolean;
 }) {
-  return <AnimatePresence>{open && <motion.div className="fixed inset-0 z-[70] grid place-items-center overflow-y-auto bg-navy/60 p-4 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onMouseDown={(event) => { if (event.target === event.currentTarget) onClose(); }}>
-    <motion.section role="dialog" aria-modal="true" aria-label={title} className={cn("my-8 w-full rounded-[var(--radius-card)] bg-background p-6 shadow-[var(--shadow-lift)] md:p-8", wide ? "max-w-3xl" : "max-w-xl")} initial={{ opacity: 0, y: 18, scale: 0.98 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 12, scale: 0.98 }} transition={{ duration: 0.25 }}>
-      <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-4">
-        <div className="min-w-0"><h2 className="text-2xl font-bold">{title}</h2>{description && <p className="mt-2 text-sm text-muted-foreground">{description}</p>}</div>
-        <button type="button" onClick={onClose} aria-label="Close dialog" className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-soft hover:bg-accent"><X className="h-5 w-5" /></button>
-      </div>
-      <div className="mt-6">{children}</div>
-    </motion.section>
-  </motion.div>}</AnimatePresence>;
+  return <Dialog open={open} onOpenChange={(value) => { if (!value) onClose(); }}>
+    <DialogContent className={cn("max-h-[90svh] w-[calc(100%-2rem)] overflow-y-auto rounded-[var(--radius-card)] p-6 md:p-8", wide ? "max-w-3xl" : "max-w-xl")}>
+      <DialogTitle className="pr-8 text-2xl font-bold">{title}</DialogTitle>
+      <DialogDescription>{description ?? "Manage this Sparx record."}</DialogDescription>
+      <div className="mt-2">{children}</div>
+    </DialogContent>
+  </Dialog>;
 }
 
 export function formatMoney(amount: number, currency: string) {

@@ -14,9 +14,9 @@ export const getPortalData = createServerFn({ method: "GET" })
     if (failure?.error) throw new Error("Your account data could not be loaded");
     return {
       profile: profile.data,
-      orders: orders.data,
-      invoices: invoices.data,
-      payments: payments.data,
+      orders: orders.data ?? [],
+      invoices: invoices.data ?? [],
+      payments: payments.data ?? [],
       email: typeof context.claims["email"] === "string" ? context.claims["email"] : "",
     };
   });
